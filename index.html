@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>yammy</title>
+    <meta name="description" content="meals description" />
+    <meta name="keywords" content="meal , meal Details , Reviews...." />
+    <link rel="icon" href="./img/logo.png" type="image/x-png" />
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <!-- CSS -->
+    <link rel="stylesheet" href="./css/normalize.css" />
+    <link rel="stylesheet" href="./css/master.css" />
+    <!-- FontAwesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body class="bg-dark">
+    <div class="sidebar vh-100 d-flex flex-row position-fixed">
+      <div class="sidebarContent vh-100 bg-dark text-light" id="sidebarContent">
+        <div
+          class="sidebarContent-body vh-100 d-flex flex-column justify-content-between"
+        >
+          <div class="routes d-flex flex-column">
+            <button class="btn text-start text-light" id="searchBtn">
+              Search
+            </button>
+            <button class="btn text-start text-light" id="categoryBtn">
+              Categories
+            </button>
+            <button class="btn text-start text-light" id="areaBtn">Area</button>
+            <button class="btn text-start text-light" id="ingredientBtn">
+              Ingredients
+            </button>
+            <button class="btn text-start text-light" id="contactBtn">Contact us</button>
+          </div>
+          <div class="copyright p-3">
+            <div class="icons mb-2">
+              <span><i class="fa-brands fa-facebook"></i></span>
+              <span><i class="fa-brands fa-twitter"></i></span>
+              <span><i class="fa-solid fa-globe"></i></span>
+            </div>
+            <p>
+              Copyright &copy; MohamedA.Elhameid. 2025 All Rights Reserved .
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="side vh-100 p-2 bg-white d-flex flex-column justify-content-between align-items-center"
+      >
+        <div class="header">
+          <img src="./img/logo.png" alt="Logo Image" width="50" id="imgLogo" />
+        </div>
+        <button class="btn bars d-flex flex-column" type="button" id="bars">
+          <span id="topbar"></span>
+          <span id="centerbar"></span>
+          <span id="bottombar"></span>
+        </button>
+        <div class="footer">
+          <div class="footerIcon d-flex flex-column">
+            <span><i class="fa-solid fa-globe"></i></span>
+            <span><i class="fa-solid fa-share-nodes"></i></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Home -->
+    <div class="home bg-dark" id="homeDiv">
+      <div class="container" id="home"></div>
+    </div>
+
+    <!-- Details -->
+    <div class="details bg-dark text-light" id="detailDiv">
+      <div class="container" id="details"></div>
+    </div>
+
+    <!-- Search -->
+    <div class="search bg-dark" id="searchDiv">
+      <div class="container" id="search">
+        <div class="searchBox d-flex flex-row flex-md-nowrap flex-wrap gap-3">
+          <div class="input-group flex-nowrap">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Search By Name"
+              aria-label="Name"
+              id="searchByName"
+              aria-describedby="addon-wrapping"
+            />
+          </div>
+          <div class="input-group flex-nowrap">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Search By First Letter"
+              aria-label="First Letter"
+              id="searchByFirstLetter"
+              aria-describedby="addon-wrapping"
+              maxlength="1"
+            />
+          </div>
+        </div>
+        <div class="searchContent my-3" id="searchContent"></div>
+      </div>
+    </div>
+
+    <!-- Category -->
+    <div class="category bg-dark" id="categoryDiv">
+      <div class="container p-5" id="category"></div>
+    </div>
+
+    <!-- Area -->
+    <div class="area bg-dark text-light" id="areaDiv">
+      <div class="container p-5" id="area"></div>
+    </div>
+
+    <!-- ingredient -->
+    <div class="ingredient area bg-dark text-light" id="ingredientDiv">
+      <div class="container p-5" id="ingredient"></div>
+    </div>
+
+    <!-- category meals , area meals and ingredient meals -->
+    <div class="categoryMeal bg-dark" id="categoryMealDiv">
+      <div class="container p-5" id="categoryMeal"></div>
+    </div>
+
+    <!-- contact -->
+    <div class="contact bg-dark" id="contactDiv">
+      <div class="container p-5" id="contact">
+        <div class="forms">
+          <div class="nameDiv">
+            <input
+              type="text"
+              placeholder="Enter Your Name"
+              class="pb-3 ps-3"
+              id="nameInput"
+              required
+              oninput="validationName()"
+            />
+            <p id="nameNotValid" class="bg-danger text-light rounded-3 mt-3 p-3 d-none">
+              Name must have at least 2 character
+            </p>
+          </div>
+          <div class="emailDiv">
+            <input
+              type="email"
+              placeholder="Enter Your Email"
+              class="pb-3 ps-3"
+              id="emailInput"
+              required
+              oninput="validationEmail()"
+            />
+            <p id="emailNotValid" class="bg-danger text-light rounded-3 mt-3 p-3 d-none">
+              Enter valid email
+            </p>
+          </div>
+          <div class="phoneDiv">
+            <input
+              type="text"
+              placeholder="Enter Your Phone"
+              class="pb-3 ps-3"
+              id="phoneInput"
+              required
+              oninput="validationPhone()"
+              maxlength="11"
+            />
+            <p id="numberNotValid" class="bg-danger text-light rounded-3 mt-3 p-3 d-none">
+              Enter valid phone number
+            </p>
+          </div>
+          <input
+            type="number"
+            placeholder="Enter Your Age"
+            class="pb-3 ps-3"
+            min="1"
+            max="90"
+            required
+            id="ageUser"
+          />
+          <div class="passwordDiv">
+            <input
+              type="password"
+              placeholder="Enter Your Password"
+              class="pb-3 ps-3"
+              id="passwordInput"
+              maxlength="20"
+              required
+              oninput="validationPassword()"
+            />
+            <p
+              id="passwordNotValid"
+              class="bg-danger text-light rounded-3 mt-3 p-3 d-none"
+            >
+              password must contain characters and numbers . special character
+              forbidden.
+            </p>
+          </div>
+          <div class="rePasswordDiv">
+            <input
+              type="password"
+              placeholder="Repassword"
+              class="pb-3 ps-3"
+              id="rePasswordInput"
+              maxlength="20"
+              required
+              oninput="validationPassword()"
+            />
+            <p
+              id="rePasswordNotValid"
+              class="bg-danger text-light rounded-3 mt-3 p-3 d-none"
+            >
+              password must contain characters and numbers . special character
+              forbidden . it must be equal to password value
+            </p>
+          </div>
+        </div>
+        <button
+          class="btn btn-outline-danger disabled"
+          type="submit"
+          id="submit"
+        >
+          Submit
+        </button>
+        <div class="messageAccepted d-none" id="messageAccepted">
+          <h4 class="mt-4 text-success">successfully submit!!!</h4>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div class="loading" id="loading">
+      <span class="loader"></span>
+    </div>
+
+    <!-- SCRIPT -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script src="./js/sidebar.js"></script>
+    <script src="./js/home.js"></script>
+    <script src="./js/details.js"></script>
+    <script src="./js/search.js"></script>
+    <script src="./js/category.js"></script>
+    <script src="./js/area.js"></script>
+    <script src="./js/ingredient.js"></script>
+    <script src="./js/contact.js"></script>
+  </body>
+</html>
